@@ -42,6 +42,29 @@
   };
   ensurePwaMeta();
 
+  const ensureFluidCursor=()=>{
+    if(!document.getElementById('flameCursorStyles')){
+      const style=document.createElement('link');
+      style.id='flameCursorStyles';style.rel='stylesheet';style.href=siteRoot+'flame-cursor.css';
+      document.head.appendChild(style);
+    }
+    if(window.__pdfhubFluidCursorScriptLoading||document.getElementById('pdfhubFluidCursorLoader'))return;
+    window.__pdfhubFluidCursorScriptLoading=true;
+    const library=document.createElement('script');
+    library.src='https://unpkg.com/webgl-fluid-enhanced@0.8.0/dist/index.umd.js';
+    library.onload=()=>{
+      const cursor=document.createElement('script');
+      cursor.id='pdfhubFluidCursorLoader';cursor.src=siteRoot+'flame-cursor.js';
+      document.body.appendChild(cursor);
+    };
+    library.onerror=()=>{
+      window.__pdfhubFluidCursorScriptLoading=false;
+      console.warn('[fluid] WebGL cursor library could not be loaded; continuing without the optional effect.');
+    };
+    document.head.appendChild(library);
+  };
+  ensureFluidCursor();
+
   // PWA Install State & Detection
   let deferredPrompt=null;
   const isStandalone=()=>window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;

@@ -21,7 +21,7 @@
   height: 100vh;
   visibility: hidden;
   pointer-events: none;
-  z-index: -1;
+  z-index: 0;
 }
 
 #fluid-container.is-active {
@@ -34,11 +34,16 @@
   width: 100vw !important;
   height: 100vh !important;
   display: block;
-  z-index: 0;
+  z-index: 999999;
   pointer-events: none;
+  visibility: hidden;
 }
 
-@media (prefers-reduced-motion: reduce), (hover: none) {
+#fluid-cursor-canvas.is-active {
+  visibility: visible;
+}
+
+@media (prefers-reduced-motion: reduce) {
   #flame-cursor-glow,
   #fluid-container {
     display: none;
