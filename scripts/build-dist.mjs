@@ -15,9 +15,12 @@ fs.mkdirSync(dist, { recursive: true });
 // 2. Production items to copy (files and directories)
 const productionItems = [
   'index.html',
+  'contributors.html',
   'favicon.ico',
   'developer.css',
   'developer.js',
+  'flame-cursor.css',
+  'flame-cursor.js',
   'sw.js',
   'manifest.webmanifest',
   'manifest.json',

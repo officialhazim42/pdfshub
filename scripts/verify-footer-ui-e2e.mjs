@@ -48,7 +48,8 @@ server.listen(8198, '127.0.0.1', async () => {
       { name: 'Guides Hub Page', url: 'http://127.0.0.1:8198/guides/' },
       { name: 'Merge PDF Tool Page', url: 'http://127.0.0.1:8198/tools/merge.html' },
       { name: 'Docs Index Page', url: 'http://127.0.0.1:8198/docs/index.html' },
-      { name: 'Terms Page', url: 'http://127.0.0.1:8198/menu-bar/terms.html' }
+      { name: 'Terms Page', url: 'http://127.0.0.1:8198/menu-bar/terms.html' },
+      { name: 'Contributors Page', url: 'http://127.0.0.1:8198/contributors.html' }
     ];
 
     console.log('\n======================================================');
@@ -73,6 +74,12 @@ server.listen(8198, '127.0.0.1', async () => {
       }
       if (footerText.includes('2022') || footerText.includes('2026') || footerText.includes('@officialhazim42') || footerText.includes('Hazim Bashir') || footerText.includes('Air')) {
         throw new Error(`Assertion failed on ${route.name}: Footer contains obsolete year or individual attribution! Text: "${footerText}"`);
+      }
+      if (route.name === 'Home Page' && await page.locator('.site-footer a[href="contributors.html"]').count() !== 1) {
+        throw new Error('Assertion failed: Homepage footer is missing the Contributors link.');
+      }
+      if (route.name === 'Contributors Page' && await page.locator('.contributor-card').count() !== 6) {
+        throw new Error('Assertion failed: Contributors page must render all six contributor cards.');
       }
       console.log(`✓ ${route.name} verified: exact requested footer text rendered cleanly.`);
     }

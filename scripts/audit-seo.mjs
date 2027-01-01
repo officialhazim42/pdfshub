@@ -3,6 +3,7 @@ import path from 'node:path';
 import { SITE_ORIGIN as domain, SITE_HOSTNAME as siteHostname } from './site-config.mjs';
 
 const root = process.cwd();
+const expectedPageCount = 74;
 
 console.log('Running Comprehensive PDFHub SEO Audit Suite...\n');
 
@@ -57,7 +58,7 @@ if (fs.existsSync(sitemapPath)) {
   for (const m of locMatches) {
     sitemapUrls.push(m[1]);
   }
-  assert(sitemapUrls.length === 73, `sitemap.xml must contain exactly 73 verified URLs (found ${sitemapUrls.length})`);
+  assert(sitemapUrls.length === expectedPageCount, `sitemap.xml must contain exactly ${expectedPageCount} verified URLs (found ${sitemapUrls.length})`);
   assert(sitemapUrls.every(u => u.startsWith(domain)), 'All sitemap URLs must use canonical domain');
 }
 
@@ -70,11 +71,12 @@ if (fs.existsSync(ogImagePath)) {
   assert(stat.size > 10000, `favicons/og-image.png must be non-empty (size: ${stat.size} bytes)`);
 }
 
-// 5. Audit all 73 Canonical HTML Pages
-console.log('5. Auditing all 73 canonical public pages for metadata, canonicals, H1s, schema, and links...');
+// 5. Audit all canonical HTML pages
+console.log(`5. Auditing all ${expectedPageCount} canonical public pages for metadata, canonicals, H1s, schema, and links...`);
 
 const pagesToAudit = [
   { url: `${domain}/`, file: path.join(root, 'index.html') },
+  { url: `${domain}/contributors.html`, file: path.join(root, 'contributors.html') },
   { url: `${domain}/guides/`, file: path.join(root, 'guides', 'index.html') },
   { url: `${domain}/docs/`, file: path.join(root, 'docs', 'index.html') },
   { url: `${domain}/menu-bar/about.html`, file: path.join(root, 'menu-bar', 'about.html') },
@@ -106,7 +108,7 @@ for (const d of fs.readdirSync(guidesDir)) {
   }
 }
 
-assert(pagesToAudit.length === 73, `Total public canonical pages must be 73 (found ${pagesToAudit.length})`);
+assert(pagesToAudit.length === expectedPageCount, `Total public canonical pages must be ${expectedPageCount} (found ${pagesToAudit.length})`);
 
 const seenTitles = new Map();
 const seenDescriptions = new Map();
@@ -203,5 +205,5 @@ if (failCount > 0) {
   errors.forEach(e => console.error(`  - ${e}`));
   process.exit(1);
 } else {
-  console.log('✓ ALL 72 PAGES AND ASSETS 100% VALIDATED AGAINST RIGOROUS PRODUCTION SEO CRITERIA!');
+  console.log(`✓ ALL ${pagesToAudit.length} PAGES AND ASSETS 100% VALIDATED AGAINST RIGOROUS PRODUCTION SEO CRITERIA!`);
 }

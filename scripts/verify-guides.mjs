@@ -136,14 +136,20 @@ async function runCompleteVerification() {
     const devWidget = landingPage.locator('#pdfhubDeveloper');
     const devDialog = landingPage.locator('#pdfhubDeveloperDialog');
     if (await devWidget.count() > 0 && await devDialog.count() > 0) {
-      await landingPage.locator('.pdfhub-developer-trigger').click();
-      await landingPage.waitForTimeout(150);
-      await landingPage.locator('.pdfhub-developer-about').click();
+      const developerWidgetEnabled = await landingPage.evaluate(() => window.__PDFHUB_SHOW_DEVELOPER_WIDGET);
+      if (developerWidgetEnabled) {
+        await landingPage.locator('.pdfhub-developer-trigger').click();
+        await landingPage.waitForTimeout(150);
+        await landingPage.locator('.pdfhub-developer-about').click();
+      } else {
+        await landingPage.evaluate(() => window.openPdfhubDeveloperModal());
+      }
       await landingPage.waitForTimeout(200);
       const isDialogOpen = await devDialog.evaluate(el => el.classList.contains('open'));
       await landingPage.locator('.pdfhub-developer-close').click();
       await landingPage.waitForTimeout(150);
-      landingResult.devWidgetValid = isDialogOpen;
+      landingResult.devWidgetValid = isDialogOpen &&
+        (developerWidgetEnabled || await devWidget.evaluate(el => getComputedStyle(el).display === 'none'));
     } else {
       landingResult.errors.push('Developer widget or dialog missing');
     }
@@ -419,14 +425,20 @@ async function runCompleteVerification() {
       const devWidget = page.locator('#pdfhubDeveloper');
       const devDialog = page.locator('#pdfhubDeveloperDialog');
       if (await devWidget.count() > 0 && await devDialog.count() > 0) {
-        await page.locator('.pdfhub-developer-trigger').click();
-        await page.waitForTimeout(150);
-        await page.locator('.pdfhub-developer-about').click();
+        const developerWidgetEnabled = await page.evaluate(() => window.__PDFHUB_SHOW_DEVELOPER_WIDGET);
+        if (developerWidgetEnabled) {
+          await page.locator('.pdfhub-developer-trigger').click();
+          await page.waitForTimeout(150);
+          await page.locator('.pdfhub-developer-about').click();
+        } else {
+          await page.evaluate(() => window.openPdfhubDeveloperModal());
+        }
         await page.waitForTimeout(200);
         const dialogOpen = await devDialog.evaluate(el => el.classList.contains('open'));
         await page.locator('.pdfhub-developer-close').click();
         await page.waitForTimeout(150);
-        result.devWidgetValid = dialogOpen;
+        result.devWidgetValid = dialogOpen &&
+          (developerWidgetEnabled || await devWidget.evaluate(el => getComputedStyle(el).display === 'none'));
       } else {
         result.errors.push('Developer widget or dialog missing on detail page');
       }

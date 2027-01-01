@@ -56,12 +56,20 @@ server.listen(8088, '127.0.0.1', async () => {
     const title = await page.title();
     console.log(`✓ Homepage loaded from dist: "${title}"`);
 
-    // 2. Test tool page
+    // 2. Test contributors route
+    await page.goto('http://127.0.0.1:8088/contributors.html', { waitUntil: 'domcontentloaded' });
+    const contributorCards = await page.locator('.contributor-card').count();
+    if (contributorCards !== 6) {
+      throw new Error(`Expected 6 contributor cards in dist, found ${contributorCards}`);
+    }
+    console.log(`✓ Contributors route loaded from dist with ${contributorCards} profiles`);
+
+    // 3. Test tool page
     await page.goto('http://127.0.0.1:8088/tools/merge.html', { waitUntil: 'domcontentloaded' });
     const h1 = await page.locator('h1').innerText();
     console.log(`✓ Tool loaded from dist: "${h1}"`);
 
-    // 3. Test guide page
+    // 4. Test guide page
     await page.goto('http://127.0.0.1:8088/guides/merge-pdf/', { waitUntil: 'domcontentloaded' });
     const guideH1 = await page.locator('h1').innerText();
     const cards = await page.locator('.walkthrough .walk-card').count();

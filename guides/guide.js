@@ -12,7 +12,7 @@
 
   // 1. INJECT / UPDATE MAIN HEADER
   if (window.PDFHUB_NAV && typeof window.PDFHUB_NAV.buildHeaderHTML === 'function') {
-    const existingNav = document.querySelector('nav.site-nav, nav.guides-nav, nav');
+    const existingNav = document.querySelector('nav.site-nav, nav.guides-nav');
     const headerHTML = window.PDFHUB_NAV.buildHeaderHTML({
       siteRoot: siteRoot,
       isGuideDetail: true,
@@ -599,10 +599,16 @@
   });
 
   // 8. ENSURE DEVELOPER SCRIPT LOADS FOR FLOATING BUTTON & DIALOG
-  if (!document.getElementById('pdfhubDeveloper') && !document.getElementById('pdfhubDeveloperScript')) {
+  const loadDeveloperScript = () => {
+    if (document.getElementById('pdfhubDeveloper') || document.getElementById('pdfhubDeveloperScript')) return;
     const devScript = document.createElement('script');
     devScript.id = 'pdfhubDeveloperScript';
     devScript.src = siteRoot + 'developer.js';
     document.body.appendChild(devScript);
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', loadDeveloperScript, { once: true });
+  } else {
+    loadDeveloperScript();
   }
 })();

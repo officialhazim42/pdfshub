@@ -138,7 +138,7 @@ const drop=document.getElementById('drop'),fin=document.getElementById('fin');
 fin.onchange=e=>{if(e.target.files[0])loadFile(e.target.files[0])};
 drop.ondragover=e=>{e.preventDefault();drop.classList.add('over')};drop.ondragleave=()=>drop.classList.remove('over');
 drop.ondrop=e=>{e.preventDefault();drop.classList.remove('over');const f=e.dataTransfer.files[0];if(f?.type==='application/pdf')loadFile(f)};
-async async function loadFile(f){
+async function loadFile(f){
   file=f;
   showStatus('Checking file…','info');
   try{

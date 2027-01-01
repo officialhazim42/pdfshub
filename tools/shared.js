@@ -45,6 +45,7 @@ function buildSiteFooter(){
         <h3 class="footer-title">Resources</h3>
         <ul class="footer-links">
           <li><a href="../guides/">User Guides &amp; Tips</a></li>
+          <li><a href="../contributors.html">Contributors</a></li>
           <li><a href="../install/">Install PDFHub App</a></li>
           <li><a href="../guides/merge-pdf/">Merge PDF Guide</a></li>
           <li><a href="../guides/compress-pdf/">Compress PDF Guide</a></li>

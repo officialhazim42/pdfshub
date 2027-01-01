@@ -84,7 +84,7 @@ server.listen(PORT, '127.0.0.1', async () => {
     const page = await browser.newPage();
 
     // TOOL 1: ROTATE PDF
-    console.log('\n[TOOL 1/5] Testing Rotate PDF (tools/rotate.html)...');
+    console.log('\n[TOOL 1/6] Testing Rotate PDF (tools/rotate.html)...');
     await page.goto(`http://127.0.0.1:${PORT}/tools/rotate.html`, { waitUntil: 'domcontentloaded' });
     const rotateInput = page.locator('input[type="file"]');
     await rotateInput.setInputFiles(samplePdfPath1);
@@ -100,7 +100,7 @@ server.listen(PORT, '127.0.0.1', async () => {
     console.log(`  ✓ Rotate PDF executed cleanly. Download button available: ${hasDownload}`);
 
     // TOOL 2: MERGE PDF
-    console.log('\n[TOOL 2/5] Testing Merge PDF (tools/merge.html)...');
+    console.log('\n[TOOL 2/6] Testing Merge PDF (tools/merge.html)...');
     await page.goto(`http://127.0.0.1:${PORT}/tools/merge.html`, { waitUntil: 'domcontentloaded' });
     const mergeInput = page.locator('input[type="file"]');
     await mergeInput.setInputFiles([samplePdfPath1, samplePdfPath2]);
@@ -116,7 +116,7 @@ server.listen(PORT, '127.0.0.1', async () => {
     console.log(`  ✓ Merge PDF executed cleanly. Output generated: ${mergeSuccess}`);
 
     // TOOL 3: SPLIT PDF
-    console.log('\n[TOOL 3/5] Testing Split PDF (tools/split.html)...');
+    console.log('\n[TOOL 3/6] Testing Split PDF (tools/split.html)...');
     await page.goto(`http://127.0.0.1:${PORT}/tools/split.html`, { waitUntil: 'domcontentloaded' });
     const splitInput = page.locator('input[type="file"]');
     await splitInput.setInputFiles(samplePdfPath1);
@@ -134,7 +134,7 @@ server.listen(PORT, '127.0.0.1', async () => {
     console.log(`  ✓ Split PDF executed cleanly. Output generated: ${splitSuccess}`);
 
     // TOOL 4: COMPRESS PDF
-    console.log('\n[TOOL 4/5] Testing Compress PDF (tools/compress.html)...');
+    console.log('\n[TOOL 4/6] Testing Compress PDF (tools/compress.html)...');
     await page.goto(`http://127.0.0.1:${PORT}/tools/compress.html`, { waitUntil: 'domcontentloaded' });
     const compressInput = page.locator('input[type="file"]');
     await compressInput.setInputFiles(samplePdfPath1);
@@ -148,7 +148,7 @@ server.listen(PORT, '127.0.0.1', async () => {
     console.log(`  ✓ Compress PDF executed cleanly. Output generated: ${compressSuccess}`);
 
     // TOOL 5: WATERMARK PDF
-    console.log('\n[TOOL 5/5] Testing Watermark PDF (tools/watermark.html)...');
+    console.log('\n[TOOL 5/6] Testing Watermark PDF (tools/watermark.html)...');
     await page.goto(`http://127.0.0.1:${PORT}/tools/watermark.html`, { waitUntil: 'domcontentloaded' });
     const watermarkInput = page.locator('input[type="file"]');
     await watermarkInput.setInputFiles(samplePdfPath1);
@@ -164,6 +164,22 @@ server.listen(PORT, '127.0.0.1', async () => {
     }
     const watermarkSuccess = await page.locator('#generatedPreview, #downloadModal, button:has-text("Download")').count() > 0;
     console.log(`  ✓ Watermark PDF executed cleanly. Output generated: ${watermarkSuccess}`);
+
+    // TOOL 6: CROP PDF
+    console.log('\n[TOOL 6/6] Testing Crop PDF (tools/crop.html)...');
+    await page.goto(`http://127.0.0.1:${PORT}/tools/crop.html`, { waitUntil: 'domcontentloaded' });
+    await page.locator('input[type="file"]').setInputFiles(samplePdfPath1);
+    await page.locator('#goBtn').waitFor({ state: 'visible' });
+    await page.waitForFunction(() => !document.getElementById('goBtn').disabled);
+    await page.locator('#top').fill('10');
+    await page.locator('#goBtn').click();
+    await page.waitForFunction(() => document.getElementById('status').textContent.includes('Cropped!') ||
+      document.getElementById('status').textContent.startsWith('Error:'));
+    const cropStatus = await page.locator('#status').textContent();
+    if (!cropStatus.includes('Cropped!')) {
+      throw new Error(`Crop PDF did not complete successfully: ${cropStatus}`);
+    }
+    console.log('  ✓ Crop PDF loaded, processed, and produced the expected success status.');
 
     await browser.close();
   } catch (err) {

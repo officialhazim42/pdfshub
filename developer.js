@@ -132,6 +132,15 @@
       const target=menu.querySelector('.menu-heading') || menu.querySelector('.menu-header');
       target?.insertAdjacentHTML('afterend','<div class="menu-status"><span><i class="fas fa-shield-halved"></i> Runs in your browser</span><span class="menu-status-dot">●</span><span>No account needed</span></div>');
     }
+    if(!menu.querySelector('.menu-action[href$="contributors.html"]')){
+      const contributors=document.createElement('a');
+      contributors.className='menu-action';
+      contributors.href=siteRoot+'contributors.html';
+      contributors.innerHTML='<i class="fas fa-people-group" aria-hidden="true"></i><span>Contributors</span>';
+      const aboutLink=menu.querySelector('.menu-action[href$="about.html"]');
+      if(aboutLink)aboutLink.insertAdjacentElement('afterend',contributors);
+      else menu.querySelector('.menu-list')?.appendChild(contributors);
+    }
     updateInstallMenuAction();
   };
   enhanceMenu();

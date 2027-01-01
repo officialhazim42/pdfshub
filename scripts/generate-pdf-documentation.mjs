@@ -944,7 +944,7 @@ const fullHtml = `<!doctype html>
         </tr>
         <tr>
           <td><code>npm run audit:seo</code></td>
-          <td>Runs automated SEO audit across all 73 canonical public routes (1,310 checks).</td>
+          <td>Runs automated SEO audit across all 74 canonical public routes.</td>
         </tr>
         <tr>
           <td><code>npm run build:docs</code></td>
@@ -965,7 +965,7 @@ const fullHtml = `<!doctype html>
     </ul>
 
     <div class="callout callout-success">
-      <strong>QA Signoff:</strong> PDFHub has undergone comprehensive end-to-end testing across 73 public routes, 33 PDF utilities, PWA installation flows, and visual lightbox guides with 100% test pass rates and zero console errors.
+      <strong>QA Signoff:</strong> PDFHub has undergone comprehensive end-to-end testing across 74 public routes, 33 PDF utilities, PWA installation flows, and visual lightbox guides with 100% test pass rates and zero console errors.
     </div>
   </div>
 

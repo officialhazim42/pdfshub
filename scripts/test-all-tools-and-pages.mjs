@@ -58,15 +58,22 @@ server.listen(8099, '127.0.0.1', async () => {
       errors.push({ url: page.url(), consoleError: msg.text() });
     }
   });
+  const failedResponses = [];
   page.on('response', resp => {
     if (resp.status() >= 400) {
-      console.log(`[HTTP ${resp.status()}] ${resp.url()} requested by ${page.url()}`);
+      failedResponses.push({ url: resp.url(), status: resp.status() });
     }
   });
-
+  const failedRequests = [];
+  page.on('requestfailed', request => {
+    failedRequests.push({ url: request.url(), error: request.failure()?.errorText || 'Unknown request failure' });
+  });
   const urlsToTest = [
     '/',
+    '/contributors.html',
     '/guides/',
+    '/docs/',
+    '/install/',
     '/menu-bar/about.html',
     '/menu-bar/favorites.html',
     '/menu-bar/history.html',
@@ -94,6 +101,8 @@ server.listen(8099, '127.0.0.1', async () => {
   for (const url of urlsToTest) {
     try {
       const initialErrorCount = errors.length;
+      const initialResponseFailureCount = failedResponses.length;
+      const initialRequestFailureCount = failedRequests.length;
       const resp = await page.goto(`http://127.0.0.1:8099${url}`, { waitUntil: 'domcontentloaded' });
       if (!resp || resp.status() !== 200) {
         console.error(`FAIL: ${url} returned HTTP ${resp ? resp.status() : 'null'}`);
@@ -101,8 +110,10 @@ server.listen(8099, '127.0.0.1', async () => {
       }
       await page.waitForTimeout(50);
       const newErrors = errors.slice(initialErrorCount);
-      if (newErrors.length > 0) {
-        console.error(`Page error on ${url}:`, newErrors);
+      const newResponseFailures = failedResponses.slice(initialResponseFailureCount);
+      const newRequestFailures = failedRequests.slice(initialRequestFailureCount);
+      if (newErrors.length > 0 || newResponseFailures.length > 0 || newRequestFailures.length > 0) {
+        console.error(`Page error on ${url}:`, { newErrors, newResponseFailures, newRequestFailures });
         failedUrls++;
       }
     } catch (e) {
@@ -114,10 +125,10 @@ server.listen(8099, '127.0.0.1', async () => {
   await browser.close();
   server.close();
 
-  if (failedUrls === 0 && errors.length === 0) {
-    console.log(`✓ All ${urlsToTest.length} pages loaded cleanly with ZERO runtime errors!`);
+  if (failedUrls === 0 && errors.length === 0 && failedResponses.length === 0 && failedRequests.length === 0) {
+    console.log(`✓ All ${urlsToTest.length} pages loaded cleanly with ZERO runtime errors or failed requests!`);
   } else {
-    console.error(`Total failures: ${failedUrls}, total errors: ${errors.length}`);
+    console.error(`Total failures: ${failedUrls}, runtime/console errors: ${errors.length}, HTTP failures: ${failedResponses.length}, failed requests: ${failedRequests.length}`);
     process.exit(1);
   }
 });

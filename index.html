@@ -57,6 +57,7 @@
     href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="flame-cursor.css" />
 
   <!-- JSON-LD Structured Data -->
   <script type="application/ld+json">
@@ -1949,6 +1950,10 @@
 </head>
 
 <body>
+  <div id="flame-cursor-glow" aria-hidden="true"></div>
+  <div id="fluid-container" aria-hidden="true">
+    <canvas id="fluid-cursor-canvas"></canvas>
+  </div>
 
   <nav>
     <a class="logo" href="index.html"><img class="logo-mark" src="favicons/favicon.png" alt="" aria-hidden="true" />PDF
@@ -2001,6 +2006,7 @@
                 conditions</span></a>
             <a class="menu-action" href="menu-bar/about.html"><i class="fas fa-circle-info"></i><span>About
                 us</span></a>
+            <a class="menu-action" href="contributors.html"><i class="fas fa-people-group" aria-hidden="true"></i><span>Contributors</span></a>
             <a class="menu-action" href="mailto:hazimbashir.dev@gmail.com?subject=PDFHub%20Support%20Request&amp;body=Hello%20PDFHub%20Support%20Team%2C%0A%0AI%20need%20assistance%20with%20PDFHub%3A%0A-%20Tool%20%2F%20Feature%3A%20%0A-%20Description%20of%20issue%3A%20%0A-%20Operating%20System%20%2F%20Browser%3A%20%0A%0AThank%20you!"><i
                 class="fas fa-envelope"></i><span>Contact Support</span></a>
           </div>
@@ -2470,6 +2476,7 @@
           <ul class="footer-links">
             <li><a href="guides/">User Guides &amp; Tips</a></li>
             <li><a href="docs/">Documentation Hub</a></li>
+            <li><a href="contributors.html">Contributors</a></li>
             <li><a href="install/">Install PDFHub App</a></li>
             <li><a href="guides/merge-pdf/">Merge PDF Guide</a></li>
             <li><a href="guides/compress-pdf/">Compress PDF Guide</a></li>
@@ -2839,6 +2846,8 @@
       }
     }
   </script>
+  <script defer src="https://unpkg.com/webgl-fluid-enhanced@0.8.0/dist/index.umd.js"></script>
+  <script defer src="flame-cursor.js"></script>
   <script src="developer.js"></script>
 </body>
 

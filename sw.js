@@ -5,13 +5,14 @@
    - Graceful cache cleanup & update handling without breaking active editing sessions
 */
 
-const CACHE_NAME = 'pdfhub-v8';
+const CACHE_NAME = 'pdfhub-v9';
 const MAX_CACHE_SIZE_BYTES = 5 * 1024 * 1024; // 5 MiB individual asset limit
 
 // Core static application shell essential for offline launch
 const CORE_APP_SHELL = [
   '/',
   '/index.html',
+  '/contributors.html',
   '/favicon.ico',
   '/manifest.webmanifest',
   '/offline.html',
@@ -19,6 +20,8 @@ const CORE_APP_SHELL = [
   '/install/index.html',
   '/developer.css',
   '/developer.js',
+  '/flame-cursor.css',
+  '/flame-cursor.js',
   '/favicons/favicon.ico',
   '/favicons/favicon.svg',
   '/favicons/favicon.png',

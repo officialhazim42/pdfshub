@@ -107,6 +107,9 @@
           <a class="menu-action" href="${siteRoot}menu-bar/about.html">
             <i class="fas fa-circle-info" aria-hidden="true"></i><span>About Us</span>
           </a>
+          <a class="menu-action" href="${siteRoot}contributors.html">
+            <i class="fas fa-people-group" aria-hidden="true"></i><span>Contributors</span>
+          </a>
           <a class="menu-action" href="mailto:hazimbashir.dev@gmail.com?subject=PDFHub%20Support%20Request&body=Hello%20PDFHub%20Support%20Team%2C%0A%0AI%20need%20assistance%20with%20PDFHub%3A%0A-%20Tool%20%2F%20Feature%3A%20%0A-%20Description%20of%20issue%3A%20%0A-%20Operating%20System%20%2F%20Browser%3A%20%0A%0AThank%20you!">
             <i class="fas fa-envelope" aria-hidden="true"></i><span>Contact Support</span>
           </a>
@@ -160,6 +163,7 @@
         <ul class="footer-links">
           <li><a href="${siteRoot}guides/">User Guides &amp; Tips</a></li>
           <li><a href="${siteRoot}docs/">Documentation Hub</a></li>
+          <li><a href="${siteRoot}contributors.html">Contributors</a></li>
           <li><a href="${siteRoot}install/">Install PDFHub App</a></li>
           <li><a href="${siteRoot}guides/merge-pdf/">Merge PDF Guide</a></li>
           <li><a href="${siteRoot}guides/compress-pdf/">Compress PDF Guide</a></li>

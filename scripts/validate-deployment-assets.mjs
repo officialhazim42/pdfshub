@@ -45,6 +45,15 @@ if (!fs.existsSync(path.join(dist, 'index.html'))) {
 }
 console.log('✓ Production dist directory verified: dist/index.html');
 
+const applicationFiles = ['contributors.html', 'flame-cursor.css', 'flame-cursor.js'];
+for (const applicationFile of applicationFiles) {
+  if (!fs.existsSync(path.join(dist, applicationFile))) {
+    console.error(`ERROR: Application asset missing in dist: ${applicationFile}`);
+    process.exit(1);
+  }
+}
+console.log('✓ Contributor route and optional cursor assets verified in dist');
+
 // 3b. Verify PWA Assets in dist
 const pwaFiles = [
   'favicon.ico',

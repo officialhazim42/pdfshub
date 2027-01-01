@@ -42,11 +42,49 @@ server.listen(8199, '127.0.0.1', async () => {
     browser = await chromium.launch({ headless: true });
     const page = await browser.newPage();
     page.on('console', msg => console.log('PAGE LOG:', msg.text()));
+    const pageErrors = [];
+    const consoleErrors = [];
+    page.on('pageerror', error => pageErrors.push(error.message));
+    page.on('console', msg => {
+      if (msg.type() === 'error') consoleErrors.push(msg.text());
+    });
 
     console.log('\n======================================================');
     console.log('[TEST 1] Initial Load State (Developer Button Hidden, Back to Top Hidden)');
     console.log('======================================================');
     await page.goto('http://127.0.0.1:8199/index.html', { waitUntil: 'domcontentloaded' });
+
+    const initialLayout = await page.evaluate(() => {
+      const navigation = document.querySelector('body > nav');
+      const hero = document.querySelector('.hero');
+      const heading = hero?.querySelector('h1');
+      const container = document.getElementById('fluid-container');
+      const canvas = document.getElementById('fluid-cursor-canvas');
+      const headingStyle = heading && getComputedStyle(heading);
+      return {
+        navigationTop: navigation?.getBoundingClientRect().top,
+        heroTop: hero?.getBoundingClientRect().top,
+        navigationHeight: navigation?.getBoundingClientRect().height,
+        headingVisibility: headingStyle?.visibility,
+        headingOpacity: headingStyle?.opacity,
+        fluidPosition: container && getComputedStyle(container).position,
+        fluidZIndex: container && getComputedStyle(container).zIndex,
+        fluidVisibility: container && getComputedStyle(container).visibility,
+        canvasPointerEvents: canvas && getComputedStyle(canvas).pointerEvents,
+        hasHorizontalOverflow: document.documentElement.scrollWidth > window.innerWidth
+      };
+    });
+    if (initialLayout.navigationTop > 1 ||
+        initialLayout.heroTop < initialLayout.navigationHeight ||
+        initialLayout.headingVisibility !== 'visible' ||
+        Number(initialLayout.headingOpacity) < 0.99 ||
+        initialLayout.fluidPosition !== 'fixed' ||
+        Number(initialLayout.fluidZIndex) >= 1 ||
+        initialLayout.canvasPointerEvents !== 'none' ||
+        initialLayout.hasHorizontalOverflow) {
+      throw new Error(`Assertion failed: Homepage first-paint/canvas layout is incorrect: ${JSON.stringify(initialLayout)}`);
+    }
+    console.log('✓ Homepage heading is visible at first paint and the canvas cannot cover or intercept the page.');
     await page.waitForTimeout(500);
 
     const initialDevState = await page.evaluate(() => {
@@ -261,6 +299,9 @@ server.listen(8199, '127.0.0.1', async () => {
     }
     console.log('✓ Floating developer button is 100% hidden across all viewports (mobile, tablet, desktop).');
     console.log('✓ Back to Top touch targets strictly meet or exceed 44px minimum requirement across all viewports.');
+    if (pageErrors.length || consoleErrors.length) {
+      throw new Error(`Homepage produced browser errors: ${JSON.stringify({ pageErrors, consoleErrors })}`);
+    }
 
     console.log('\n======================================================');
     console.log('🎉 ALL FLOATING CONTROLS & REVERSIBILITY TESTS PASSED!');

@@ -23,6 +23,31 @@
   };
   initTheme();
 
+  const docsScriptUrl = document.currentScript?.src;
+  const contributorsUrl = docsScriptUrl
+    ? new URL('../contributors.html', docsScriptUrl).href
+    : '../contributors.html';
+  const contributorsLink = (className = '') => {
+    const link = document.createElement('a');
+    link.className = className;
+    link.href = contributorsUrl;
+    link.innerHTML = '<i class="fas fa-people-group" aria-hidden="true"></i><span>Contributors</span>';
+    return link;
+  };
+
+  document.querySelectorAll('.site-menu .menu-list').forEach(list => {
+    if (list.querySelector('a[href$="contributors.html"]')) return;
+    const aboutLink = list.querySelector('a[href$="about.html"]');
+    const link = contributorsLink('menu-action');
+    if (aboutLink) aboutLink.insertAdjacentElement('afterend', link);
+    else list.appendChild(link);
+  });
+
+  const footerLinks = document.querySelector('.site-footer .footer-links');
+  if (footerLinks && !footerLinks.querySelector('a[href$="contributors.html"]')) {
+    footerLinks.appendChild(contributorsLink());
+  }
+
   let isThemeTransitioning = false;
 
   const getThemeToggleOrigin = function (event) {

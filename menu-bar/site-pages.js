@@ -45,6 +45,7 @@
         <h3 class="footer-title">Resources</h3>
         <ul class="footer-links">
           <li><a href="${root}guides/">User Guides &amp; Tips</a></li>
+          <li><a href="${root}contributors.html">Contributors</a></li>
           <li><a href="${root}install/">Install PDFHub App</a></li>
           <li><a href="${root}guides/merge-pdf/">Merge PDF Guide</a></li>
           <li><a href="${root}guides/compress-pdf/">Compress PDF Guide</a></li>
@@ -111,6 +112,14 @@
   const termsLink=menu?.querySelector('.menu-action[href$="terms.html"]');
   if(termsLink&&!menu.querySelector('.menu-section-label[data-section="about"]')){
     termsLink.insertAdjacentHTML('beforebegin','<div class="menu-section-label" data-section="about">Privacy &amp; About</div>');
+  }
+  const aboutLink=menu?.querySelector('.menu-action[href$="about.html"]');
+  if(aboutLink&&!menu.querySelector('.menu-action[href$="contributors.html"]')){
+    const contributors=document.createElement('a');
+    contributors.className='menu-action';
+    contributors.href=root+'contributors.html';
+    contributors.innerHTML='<i class="fas fa-people-group" aria-hidden="true"></i><span>Contributors</span>';
+    aboutLink.insertAdjacentElement('afterend',contributors);
   }
   if(menu&&!menu.querySelector('.menu-action[href$="index.html"]')){const home=document.createElement('a');home.className='menu-action';home.href=root+'index.html';home.innerHTML='<i class="fas fa-house"></i><span>Home</span>';menu.querySelector('.menu-list')?.prepend(home);}
   if(menu&&!menu.querySelector('.menu-section-label:not([data-section])')){menu.querySelector('.menu-list')?.insertAdjacentHTML('afterbegin','<div class="menu-section-label">Tools &amp; Guides</div>');}

@@ -23,6 +23,13 @@ routes.push({
   priority: '1.0'
 });
 
+routes.push({
+  url: `${domain}/contributors.html`,
+  lastmod: getISODate(path.join(root, 'contributors.html')),
+  changefreq: 'monthly',
+  priority: '0.6'
+});
+
 // 2. Guides Hub
 routes.push({
   url: `${domain}/guides/`,
